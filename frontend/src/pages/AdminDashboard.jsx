@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { api, formatApiErrorDetail } from "@/lib/api";
@@ -353,12 +353,12 @@ function CommentsAdmin() {
   const [comments, setComments] = useState([]);
   const [filter, setFilter] = useState("pending");
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const url = filter === "all" ? "/admin/comments" : `/admin/comments?approved=${filter === "approved"}`;
     const r = await api.get(url);
     setComments(r.data);
-  };
-  useEffect(() => { load(); /* eslint-disable-next-line */ }, [filter]);
+  }, [filter]);
+  useEffect(() => { load(); }, [load]);
 
   const approve = async (id, approved) => {
     try {
